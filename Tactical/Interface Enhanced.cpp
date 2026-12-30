@@ -7880,7 +7880,8 @@ void DrawWeaponValues(OBJECTTYPE * gpItemDescObject )
 			}
 
 			// Get base Loudness value
-			UINT8 iLoudnessValue = Weapon[Item[gpItemDescObject->usItem].ubClassIndex].ubAttackVolume;
+			//UINT8 iLoudnessValue = Weapon[Item[gpItemDescObject->usItem].ubClassIndex].ubAttackVolume;
+			UINT8 iLoudnessValue = Weapon[Item[gpItemDescObject->usItem].ubClassIndex].ubAttackVolume * 3 / 2;
 
 			// Get final Loudness value
 			INT16 iFinalLoudnessValue = GetFinalLoudness( gpItemDescObject );

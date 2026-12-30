@@ -1977,6 +1977,8 @@ public:
 	BOOLEAN HighSnowCamo(void);
 	BOOLEAN HighWornStealth(void);
 
+	BOOLEAN HasAdrenalineEffect(void);
+
 	BOOLEAN SuppressedThisTurn(void);
 	BOOLEAN InShock(void);
 	void StopInspire(void);
@@ -2294,6 +2296,10 @@ void SetDamageDisplayCounter(SOLDIERTYPE* pSoldier);
 
 // sevenfm
 void StopCoweringAnimation( SOLDIERTYPE* pSoldier);
+
+UINT16 GetArtilleryAmmoExplosiveType(UINT8 ubAmmoIndex);		// explosive type (EXPLOSV_*) of militia artillery ammo
+UINT32 GetArtilleryAmmoCost(UINT8 ubAmmoIndex);
+BOOLEAN IsArtilleryAmmoAllowed(UINT8 ubAmmoIndex);			// enabled in config, progress high enough and a shell of this type exists
 
 #endif
 

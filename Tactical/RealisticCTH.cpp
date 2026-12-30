@@ -145,6 +145,8 @@ float CalcDeviationToHitGun(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, INT32 sG
 	//pSector->uiTimeLastPlayerLiberated = GetWorldTotalSeconds();
 
 	//STRUCTURE* pStructure = FindStructure(sGridNo, STRUCTURE_OPENABLE);
+	//STRUCTURE* pStructure = gpWorldLevelData[sGridNo].pStructureHead;
+	//STRUCTURE* pStructure = FindStructure(sGridNo, STRUCTURE_ROOF);
 	//DebugMiscInfo(String("FindStructure: %d : %d %d [gridNo], %d [exist]", CenterX(sGridNo), CenterY(sGridNo), sGridNo, pStructure != NULL));
 	//if (pStructure)
 	//{
@@ -183,6 +185,10 @@ float CalcDeviationToHitGun(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, INT32 sG
 			pTarget ? pTarget->GetNameS().c_str() : nullptr, pTarget ? pTarget->bActionPoints : 0,
 			ubAimPos, pSoldier->bDoBurst, pSoldier->bDoAutofire, pSoldier->ubAttackingHand == SECONDHANDPOS
 		));
+		if (pTarget)
+			DebugCTHInfo(String("target: %d [id] %d [orders] %d [attitude] %d [morale] %d [underFire]", 
+				pTarget->ubID, pTarget->aiData.bOrders, pTarget->aiData.bAttitude, pTarget->aiData.bAIMorale, pTarget->aiData.bUnderFire
+			));
 		//DebugCTHInfo(String("ncth: %d, interrupt: %d, resolution: %d", gGameOptions.fUseNCTH, gGameOptions.fImprovedInterruptSystem, iResolution));
 	}
 	
@@ -548,9 +554,11 @@ float CalcBaseWeaponDeviation(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, SOLDIE
 		if (mountedStability > 0 && !useAltWeaponHold)
 		{
 			handlingFactor = (Weapon[Item[pWeapon->usItem].uiIndex].ubHandling - 10) / 10.0f;
-			float mountedDivisor = (soldierHeight == ANIM_PRONE) ? 2.4f : 1.5f;
+			//float mountedDivisor = (soldierHeight == ANIM_PRONE) ? 2.4f : 1.5f;
+			float mountedDivisor = (soldierHeight == ANIM_PRONE) ? 1.3f : 1.15f;
 
-			weaponDeviation *= (1 + (gGameCTHConstants.AIM_PRONE_STANCE - 1) / mountedDivisor * (1 + handlingFactor) / handlingScopeCoef);
+			weaponDeviation *= (gGameCTHConstants.AIM_PRONE_STANCE / mountedDivisor * (1 + handlingFactor) / handlingScopeCoef);
+			//weaponDeviation *= (1 + (gGameCTHConstants.AIM_PRONE_STANCE - 1) / mountedDivisor * (1 + handlingFactor) / handlingScopeCoef);
 
 			//if (mountedStability < 10 && soldierHeight != ANIM_PRONE)
 			//	weaponDeviation *= (1 + (gGameCTHConstants.AIM_PRONE_STANCE - 1) / 3 * (1 + handlingFactor) / handlingScopeCoef);
@@ -649,7 +657,7 @@ float CalcBaseWeaponDeviation(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, SOLDIE
 	float aimingPart = 0;
 	if (useAltWeaponHold)
 	{
-		float useAltWeaponHoldCoef = weaponNoButt ? 0.8f : 0.5f;
+		float useAltWeaponHoldCoef = weaponNoButt ? 0.67f : 0.5f;
 		// Исключаем влияние оптического прицела на расчет базового вклада прицеливания
 		float altBaseOffhand = basePart * useAltWeaponHoldCoef / (1 + readyTime * baseStance / 100) + laserScopeBonus / 100.0f;
 		offhandPart = (altBaseOffhand * attributeOffhand / 100 * (100 + offhandModifier) / 100);
@@ -1184,7 +1192,7 @@ float CalcBurstDeviation(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, float builk
 float CalcOtherAimPenalty(SOLDIERTYPE* pSoldier, OBJECTTYPE* pWeapon, float d2DDistance, INT16 gridNo, UINT8 missingAimingLevels, UINT8 darknessOfTarget)
 {
 	// делим на 10 для перевода сантиметров в дециметры
-	float otherAimPenalty = gGameCTHConstants.BASE_SAME_TARGET / 10.0f;
+	float otherAimPenalty = gGameCTHConstants.BASE_SAME_TARGET / 10.0f + gGameCTHConstants.BASE_SAME_TARGET * d2DDistance / 100 / 10;
 	//float otherAimPenalty = gGameCTHConstants.BASE_SAME_TARGET * d2DDistance / 100 / 10;
 
 	if (pSoldier)

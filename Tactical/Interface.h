@@ -646,6 +646,8 @@ void NCTHDrawScopeModeIcon( SOLDIERTYPE *pSoldier, INT16 sNewX, INT16 sNewY, UIN
 void DrawNCTHAdvancedInfo( INT16 sStartScreenX, INT16 sStartScreenY, DOUBLE dDistance, FLOAT iBulletDev, FLOAT iAperture);
 UINT8 LaserColor(UINT8 ubLaserType);
 
+void UpdateEnemyUIBar(void);
+
 // sevenfm:
 BOOLEAN CheckCanClimb(BOOLEAN fAPCheck);
 BOOLEAN CheckCanJumpWindow(BOOLEAN fAPCheck);

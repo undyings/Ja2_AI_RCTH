@@ -9887,8 +9887,6 @@ UINT32 CalcThrownChanceToHit(SOLDIERTYPE *pSoldier, INT32 sGridNo, INT16 ubAimTi
 					else if (HAS_SKILL_TRAIT(pSoldier, THROWING_NT) && gSkillTraitValues.ubTHCtHWhenThrowingGrenades > 0)
 						iChance += gSkillTraitValues.ubTHCtHWhenThrowingGrenades; // +30% chance
 
-					// undying вдвое уменьшаем точность броска ручных гранат, чтобы они были менее точными, чем выстрелы из гранатометов
-					iChance /= 2;
 				}
 			}			
 		}
@@ -9918,10 +9916,15 @@ UINT32 CalcThrownChanceToHit(SOLDIERTYPE *pSoldier, INT32 sGridNo, INT16 ubAimTi
 			{
 				iChance -= min(50, 2 * iRange / CELL_X_SIZE);
 			}
-		}
 
-		// additional penalty 2%/tile
-		iChance -= min(50, 2 * iRange / CELL_X_SIZE);		
+			iChance -= min(50, 2 * iRange / CELL_X_SIZE);
+		}
+		else
+		{
+			// additional penalty 2%/tile
+			iChance -= min(50, 4 * iRange / CELL_X_SIZE);
+			//iChance -= min(50, 2 * iRange / CELL_X_SIZE);		
+		}
 	}
 	else
 	{
@@ -10234,9 +10237,9 @@ UINT32 CalcThrownChanceToHit(SOLDIERTYPE *pSoldier, INT32 sGridNo, INT16 ubAimTi
 		iChance = gGameExternalOptions.ubMaximumCTH;
 	}
 
-	DebugCTHInfo(String("  thrown for %d [id]: chance = %d, %d [hide] %d [grid] %d [aimTime] %d [aimPos] %d [range] %d [maxRange]", 
-		pLauncher ? pLauncher->usItem : -1, iChance, targetHide, sGridNo, ubAimTime, ubAimPos, iRange, iMaxRange
-	));
+	//DebugCTHInfo(String("  thrown for %d [id]: chance = %d, %d [hide] %d [grid] %d [aimTime] %d [aimPos] %d [range] %d [maxRange]", 
+	//	pLauncher ? pLauncher->usItem : -1, iChance, targetHide, sGridNo, ubAimTime, ubAimPos, iRange, iMaxRange
+	//));
 
 	//ScreenMsg(FONT_ORANGE, MSG_INTERFACE, L"thrown cth %d", iChance);
 	return (iChance);

@@ -442,6 +442,8 @@ void UnPauseDialogueQueue( void );
 
 void SetExternMapscreenSpeechPanelXY( INT16 sXPos, INT16 sYPos );
 
+extern FACETYPE* gpCurrentTalkingFace;
+
 #ifdef JA2UB
 void RemoveJerryMiloBrokenLaptopOverlay();
 #endif

@@ -196,7 +196,7 @@ void ResetEmptyRPCFaceSlots()
 
 BOOLEAN LoadExternalGameplayData(STR directoryName, BOOLEAN isMultiplayer) 
 {
-	DebugMiscInfo(String("LoadExternalGameplayData"));
+	//DebugMiscInfo(String("LoadExternalGameplayData"));
 
 	char fileName[MAX_PATH];
 
@@ -1507,6 +1507,18 @@ UINT32 InitializeJA2(void)
 	remove("Logs\\CTHInfo.txt");
 	//remove("Logs\\QuestInfo.txt");
 	remove("Logs\\aidebug.txt");
+
+	// remove all individual files
+	CHAR8	buf[1024];
+	for (UINT8 cnt = 0; cnt < TOTAL_SOLDIERS; cnt++)
+	{
+		sprintf(buf, "Logs\\AI_Decisions [%d].txt", cnt);
+		remove(buf);
+		sprintf(buf, "Logs\\AI_Cover [%d].txt", cnt);
+		remove(buf);
+		sprintf(buf, "Logs\\AI_Shot [%d].txt", cnt);
+		remove(buf);
+	}
 
 #ifdef LASERLOCK_ENABLED
 	HandleLaserLockResult( PrepareLaserLockSystem() );

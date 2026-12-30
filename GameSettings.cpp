@@ -2404,9 +2404,14 @@ void LoadGameExternalOptions()
 	iniReader.ReadString("Extended Options", "HELP_PICTURE_KEY", NULL, sFFKeyBuffer, _countof(sFFKeyBuffer));
 	gGameExternalOptions.iHelpPictureKey = ParseKeyString(sFFKeyBuffer);
 
-	DebugMiscInfo(String("LoadGameExternalOptions: %d [classic], %d [surgery], %d [splitGarrison] %d [sniperDamageBonus], %d [inactivityPenalty]",
+	// sevenfm_AI: Tactical AI options
+	gGameExternalOptions.fRestrictedRoamingRange = iniReader.ReadBoolean("Tactical AI", "RESTRICTED_ROAMING_RANGE", FALSE, false);
+	gGameExternalOptions.fDefensiveTownGarrison = iniReader.ReadBoolean("Tactical AI", "DEFENSIVE_TOWN_GARRISON", TRUE, false);
+	gGameExternalOptions.ubSeekBestPosition = (UINT8)iniReader.ReadInteger("Tactical AI", "SEEK_BEST_POSITION", 3, 0, 3);
+
+	DebugMiscInfo(String("LoadGameExternalOptions: %d [classic], %d [surgery], %d [splitGarrison], %d [defensiveGarrison] %d [G13-garrisonAI]",
 		gGameOptions.fClassicBalance, gGameExternalOptions.fDoctoringSurgery, gGameExternalOptions.gfSplitGarrisonForReinforcements,
-		gSkillTraitValues.ubSNDamageBonusPerClick, gGameExternalOptions.ubInactivityPenalty
+		gGameExternalOptions.fDefensiveTownGarrison, SectorExternalData[SECTOR(13, 7)][0].ubGarrisonAI
 	));
 
 	iniReader.Clear();

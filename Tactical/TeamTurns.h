@@ -30,4 +30,7 @@ void EndTurnEvents( void );
 
 BOOLEAN NPCFirstDraw( SOLDIERTYPE * pSoldier, SOLDIERTYPE * pTargetSoldier );
 
+void DisplayHiddenTurnbased(SOLDIERTYPE* pActingSoldier);
+extern time_t gtTimeSinceMercAIStart;
+
 #endif

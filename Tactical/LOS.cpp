@@ -8636,8 +8636,8 @@ void CalcBulletCenterPoint(SOLDIERTYPE *pShooter, OBJECTTYPE* pWeapon, INT32 iTa
 
 	if (gGameCTHConstants.ACTION_LOGGING)
 	{
-		DebugCTHInfo(String("  real deviation %.2f, x %.2f, y %.2f, offsetX %.2f, z %.2f, random %d : %d",
-			deviation, dSecondDeltaX, dSecondDeltaY, dShotOffsetX, dShotOffsetY, randomX - 1000, randomY - 1000
+		DebugCTHInfo(String("  real deviation: x %.2f, y %.2f, offsetX %.2f, z %.2f, random %d : %d",
+			dSecondDeltaX, dSecondDeltaY, dShotOffsetX, dShotOffsetY, randomX - 1000, randomY - 1000
 		));
 
 		//DebugCTHInfo(String("Gaussian: %.3f, %.3f, %.3f, %.3f, %.3f", 

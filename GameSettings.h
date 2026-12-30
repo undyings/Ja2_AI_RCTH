@@ -1559,7 +1559,12 @@ typedef struct
 	BOOLEAN fAllowCarsDrivingOverPeople;
 	BOOLEAN fAllowTanksDrivingOverPeople;
 	UINT8 ubCarsRammingMaxStructureArmour;
-	UINT8 ubTanksRammingMaxStructureArmour;	
+	UINT8 ubTanksRammingMaxStructureArmour;
+
+	// sevenfm_AI: Tactical AI options (Ja2_Options.ini [Tactical AI])
+	BOOLEAN fRestrictedRoamingRange;
+	BOOLEAN fDefensiveTownGarrison;
+	UINT8 ubSeekBestPosition;
 
 } GAME_EXTERNAL_OPTIONS;
 

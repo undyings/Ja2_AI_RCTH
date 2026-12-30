@@ -37,6 +37,28 @@ BOOLEAN gfBoxersResting = FALSE;
 
 extern void RecalculateOppCntsDueToBecomingNeutral( SOLDIERTYPE * pSoldier );
 
+// sevenfm_AI: shared boxing sector, boxer ID, and legal knuckles helpers
+BOOLEAN IsBoxingSector(void)
+{
+	return (gWorldSectorX == BOXING_SECTOR_X && gWorldSectorY == BOXING_SECTOR_Y && gbWorldSectorZ == BOXING_SECTOR_Z);
+}
+
+void ResetBoxerIDs(void)
+{
+	for (UINT8 ubLoop = 0; ubLoop < NUM_BOXERS; ++ubLoop)
+	{
+		gubBoxerID[ubLoop] = NOBODY;
+	}
+}
+
+BOOLEAN IsLegalBoxingKnuckles(UINT16 usItem)
+{
+	return (usItem != NOTHING &&
+		Item[usItem].brassknuckles &&
+		!Item[usItem].electronic &&
+		!Item[usItem].needsbatteries);
+}
+
 void ExitBoxing( void )
 {
 	//DBrot: More Rooms

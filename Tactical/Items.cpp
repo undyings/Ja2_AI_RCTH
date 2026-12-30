@@ -13298,16 +13298,35 @@ INT16 GetPercentNoiseVolume( OBJECTTYPE * pObj )
 
 			for (attachmentList::iterator iter = (*pObj)[0]->attachments.begin(); iter != (*pObj)[0]->attachments.end(); ++iter) {
 				if (iter->exists())
+				{
 					sMod = sMod * (100 - BonusReduce(Item[iter->usItem].percentnoisereduction, (*iter)[0]->data.objectStatus)) / 100;
+				}
+			}
+			
+			INT16 ammoNoiseReduction = Item[(*pObj)[0]->data.gun.usGunAmmoItem].percentnoisereduction;
+
+			// undying оружие с глушителем не должно становиться тихим при использовании сверхзвуковых патронов
+			if (ammoNoiseReduction <= 0 && sMod < 100)
+			{
+				sMod = 100 - (100 - sMod) / 4;
+			}
+
+			if (ammoNoiseReduction != 0)
+			{
+				// undying оружие без глушителя не должно становиться тихим при использовании дозвуковых патронов
+				if (sMod >= 100)
+					ammoNoiseReduction = 100 - (100 - ammoNoiseReduction) / 4;
+
+				sMod = sMod * (100 - ammoNoiseReduction) / 100;
 			}
 
 			// undying оружие без глушителя не должно становиться тихим при использовании дозвуковых патронов
-			if (sMod != 100)
-				sMod = sMod * (100 - Item[(*pObj)[0]->data.gun.usGunAmmoItem].percentnoisereduction) / 100;
+			//if (sMod != 100)
+			//	sMod = sMod * (100 - Item[(*pObj)[0]->data.gun.usGunAmmoItem].percentnoisereduction) / 100;
 		}
 	}
 	sMod = max(sMod, 0);
-	sMod = min(sMod, 100);
+	//sMod = min(sMod, 100);
 
 	return sMod;
 }
@@ -15847,8 +15866,9 @@ INT16 GetFinalLoudness( OBJECTTYPE * pObj )
 	INT16 loudness = 0;
 	INT16 loudnessModifier = 0;
 
-	loudness = Weapon[Item[pObj->usItem].ubClassIndex].ubAttackVolume;
-
+	//loudness = Weapon[Item[pObj->usItem].ubClassIndex].ubAttackVolume;
+	// undying увеличиваем шумность оружия
+	loudness = Weapon[Item[pObj->usItem].ubClassIndex].ubAttackVolume * 3 / 2;
 	
 	// WANNE: Fix by Headrock
 	// It seems that the game calculates noise reduction not by adding together the reduction from ammo and all attachments, 

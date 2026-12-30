@@ -23,6 +23,8 @@ void MercStealFromMerc( SOLDIERTYPE *pSoldier, SOLDIERTYPE *pTarget );
 
 void HandleCrowShadowVisibility( SOLDIERTYPE *pSoldier );
 
+UINT16 PickSoldierReadyAnimation(SOLDIERTYPE* pSoldier, BOOLEAN fEndReady, BOOLEAN fHipStance);
+
 //BOOLEAN DoesSoldierWearGasMask(SOLDIERTYPE *pSoldier);//dnl ch40 200909
 
 #endif

@@ -316,6 +316,11 @@ FLOAT CalcCounterForceChange( SOLDIERTYPE * pShooter, UINT32 uiCounterForceAccur
 
 // sevenfm
 FLOAT BulletImpactReducedByRange(INT32 iImpact, INT32 iDistanceTravelled, INT32 iRange, UINT16 bulletFlags, BOOLEAN flame);
+
+extern INT32 giSmokeTestSpot;
+extern INT8 gbSmokeTestLevel;
+extern INT32 gsLastBulletSpot;
+
 //undying
 //FLOAT BulletImpactReducedByRange(BULLET* pBullet, BOOLEAN fBuckshot, BOOLEAN fFlame);
 

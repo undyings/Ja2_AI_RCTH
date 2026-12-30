@@ -403,6 +403,9 @@ extern UINT32 CalcMedicalCost( UINT8 ubId );
 extern void StartDialogueMessageBox( UINT8 ubProfileID, UINT16 usMessageBoxType );
 
 extern BOOLEAN	gfInTalkPanel;
+
+extern BOOLEAN gfWaitingForTriggerTimer;
+
 #ifdef JA2UB
 //JA25 ub
 void DelayedSayingOfMercQuote( UINT32 uiParam );

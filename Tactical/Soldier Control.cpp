@@ -25747,6 +25747,15 @@ BOOLEAN SOLDIERTYPE::SuppressedThisTurn(void)
 	return FALSE;
 }
 
+// check for positive effect only, ignore side effect
+BOOLEAN SOLDIERTYPE::HasAdrenalineEffect(void)
+{
+	if (this->drugs.bDrugEffect[DRUG_TYPE_ADRENALINE] > 0)
+		return TRUE;
+
+	return FALSE;
+}
+
 BOOLEAN SOLDIERTYPE::InShock(void)
 {
 	UINT8 ubShock = this->ShockLevelPercent();

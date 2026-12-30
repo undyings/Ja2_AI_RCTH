@@ -480,11 +480,15 @@ INT32 FindClosestBuildingClimbPoint( SOLDIERTYPE *pSoldier, INT32 sStartGridNo, 
 			!InGasSpot(pSoldier, pBuilding->sUpClimbSpots[ubLoop], 0) &&
 			!InGasSpot(pSoldier, pBuilding->sDownClimbSpots[ubLoop], 1))
 		{
-			sDistance = PythSpacesAway( sStartGridNo, psClimbSpots[ ubLoop ] );
-			if (sDistance < sClosestDistance )
+			// undying проверяем, что крыша не разрушена
+			if (FindStructure(psClimbSpots[ubLoop], STRUCTURE_ROOF) != NULL)
 			{
-				sClosestDistance = sDistance;
-				sClosestSpot = psClimbSpots[ ubLoop ];
+				sDistance = PythSpacesAway(sStartGridNo, psClimbSpots[ubLoop]);
+				if (sDistance < sClosestDistance)
+				{
+					sClosestDistance = sDistance;
+					sClosestSpot = psClimbSpots[ubLoop];
+				}
 			}
 		}
 	}

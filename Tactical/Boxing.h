@@ -45,4 +45,8 @@ extern BOOLEAN BoxerExists( void );
 extern UINT8 CountPeopleInBoxingRing( void );
 extern void ClearAllBoxerFlags( void );
 
+extern BOOLEAN IsLegalBoxingKnuckles(UINT16 usItem);
+// sevenfm_AI: sector/item validation and boxer lifecycle helpers
+extern BOOLEAN IsBoxingSector(void);
+
 #endif

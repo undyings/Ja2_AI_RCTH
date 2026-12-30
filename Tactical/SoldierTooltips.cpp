@@ -425,7 +425,7 @@ void SoldierTooltip( SOLDIERTYPE* pSoldier )
 			swprintf( pStrInfo, L"%s|Friends|Black: %d\n", pStrInfo, CountFriendsBlack(pSoldier) );
 			swprintf( pStrInfo, L"%s|Soldier Level: %d |Diff: %d\n", pStrInfo, pSoldier->stats.bExpLevel, SoldierDifficultyLevel( pSoldier ) );
 			INT32 usOrigin;
-			swprintf( pStrInfo, L"%s|Roaming |Range: %d\n", pStrInfo, RoamingRange( pSoldier, &usOrigin ) );
+			swprintf( pStrInfo, L"%s|Roaming |Range: %d\n", pStrInfo, RoamingRange( pSoldier, 0, 0, &usOrigin ) );
 			//swprintf( pStrInfo, L"%s|Saw |Enemy: %d |Knows |Position: %d\n", pStrInfo, GuySawEnemy(pSoldier), GuyKnowsEnemyPosition( pSoldier ) );
 			swprintf( pStrInfo, L"%s|Aware |of |Opposition: %d\n", pStrInfo,  gTacticalStatus.Team[ pSoldier->bTeam ].bAwareOfOpposition);
 			swprintf( pStrInfo, L"%s|Collapsed %d |BreathCollapsed %d\n", pStrInfo,  pSoldier->bCollapsed, pSoldier->bBreathCollapsed);
